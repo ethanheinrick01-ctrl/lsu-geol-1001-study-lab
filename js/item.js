@@ -223,7 +223,7 @@
     if (it.x) h.push('<p class="expl">' + it.x + '</p>');
     if(L.exam2)h.push(L.exam2.sourceHTML(it));
     if (it.media && it.media.kind === 'svg' && it.revealMedia) { var md = host.querySelector('.media.svgm'); if (md) md.outerHTML = mediaHTML(it.media, { reveal: true }); }
-    h.push('<div class="srcline">' + srcChips(it.s) + ' ' + tierBadge(it.tier) + (it.sec ? ' <a class="small" href="#guide/' + it.sec + '">Open guide section</a>' : '') + '</div></div>');
+    h.push('<div class="srcline">' + srcChips(it.s) + ' ' + tierBadge(it.tier) + (it.focusSection ? ' <a class="small" href="#final/focus/'+it.focusSection+'">Open Focus section</a>' : it.sec ? ' <a class="small" href="#guide/' + it.sec + '">Open guide section</a>' : '') + '</div></div>');
     fbEl.innerHTML = h.join('');
   }
   L.itemUI = { render: render, showFeedback: showFeedback, mediaHTML: mediaHTML, srcChips: srcChips, tierBadge: tierBadge, makeOrder: makeOrder };

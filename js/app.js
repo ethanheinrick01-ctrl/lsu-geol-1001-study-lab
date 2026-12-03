@@ -75,7 +75,7 @@
       '<div class="exam-picker-grid">'+
       '<article class="exam-picker-card"><span class="exam-picker-status">Study lab available</span><h2>Exam 1</h2><p>Chapters 1–6. Guide, practice, mocks, and narrated films.</p><a href="#exam1" aria-label="Open Exam 1 study lab">Open study lab →</a></article>'+
       '<article class="exam-picker-card"><span class="exam-picker-status">'+L.exam2.chapterLabel(L.EXAMS.exam2.available)+' available</span><h2>Exam 2</h2><p>Guide, practice, Boss drills, and narrated films for '+L.exam2.chapterLabel(L.EXAMS.exam2.available)+'.</p><p class="exam-picker-scope">'+(L.EXAM2_FINAL?'35 MC + 9 investigations · final mocks available':L.EXAMS.exam2.reviewPending?'Class review pending · mocks locked':'Source review pending')+'</p><a href="#exam2" aria-label="Open Exam 2 study lab">Open study lab →</a></article>'+
-      (L.EXAMS.final?'<article class="exam-picker-card"><span class="exam-picker-status">'+finalChapters+' available</span><h2>Final Exam</h2><p>Read the notes and practice with course figures.</p><a href="#final" aria-label="Open Final Exam study lab">Open study lab →</a></article>':'')+
+      (L.EXAMS.final?'<article class="exam-picker-card"><span class="exam-picker-status">'+finalChapters+' available</span><h2>Final Exam</h2><p>Study by chapter or use Exam focus for the 40 multiple-choice topics and four investigations.</p><a href="#final" aria-label="Open Final Exam study lab">Open study lab →</a></article>':'')+
       '</div><p class="exam-picker-note">Exam 1'+(L.EXAMS.final?', ':' and ')+L.exam2.chapterLabel(L.EXAMS.exam2.available)+' of Exam 2'+(L.EXAMS.final?', and '+finalChapters+' of the Final Exam':'')+' are available.</p><div class="exam-picker-rule"></div></div>';
   }
 
@@ -455,6 +455,6 @@
     s.session.idx=Math.min(s.session.idx,s.session.queue.length-1);
     S.save();go('session');window.scrollTo(0,0);
   }
-  L.app = { boot: boot, route: route, go: go, startPractice: startPractice, sharedView: sharedView, resumeSession: resumeSession };
+  L.app = { boot: boot, route: route, go: go, startPractice: startPractice, sharedView: sharedView, resumeSession: resumeSession, wireZoom: wireZoom };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })(window);

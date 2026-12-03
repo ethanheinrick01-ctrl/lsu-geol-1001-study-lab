@@ -165,6 +165,10 @@
   function view(main, args) {
     const page = args[0], ch = Number(args[1]), available = L.EXAMS.final.available;
     const t = page === 'topic' ? topic(args[1]) : page === 'guide' ? topics.find(t => t.sec === args[1]) : null;
+    if (['focus','sets','take','result'].includes(page)) {
+      L.finalFocus.view(main, args);
+      return;
+    }
     if (page === 'guide') {
       L.app.go(t ? lessonRoute(t) : 'final');
       return;
@@ -175,10 +179,11 @@
     }
     if (page === 'history') {
       main.innerHTML = L.exam1.ui.history('final');
+      L.finalFocus.wire(main);
     } else if (page === 'review') {
       main.innerHTML = L.exam1.ui.review('final');
     } else if (page === 'sources') {
-      main.innerHTML = '<h1>Final Exam sources</h1>' + available.map(n => {
+      main.innerHTML = '<h1>Final Exam sources</h1><section class="card"><h2>December 3 cumulative review</h2><p>The projected review and class discussion identify 40 multiple-choice topics and four investigations. Each Focus lesson lists the relevant course readings, slides or class exercise.</p><a class="btn" href="#final/focus">Review the 20 Focus sections</a></section>' + available.map(n => {
         const chapter = L.CHAPTERS[n];
         return '<section class="card"><h2>' + esc(chapter.name) + '</h2><p>' + esc(chapter.evidence) + '</p>' +
           (chapter.sourceNote ? '<p>' + esc(chapter.sourceNote) + '</p>' : '') + '</section>' +
@@ -219,5 +224,5 @@
       b.onclick = () => L.app.resumeSession(b.dataset.e2Resume);
     });
   }
-  L.finalExam = { topic, figureRefs, sourceHTML, view };
+  L.finalExam = { topic, figureRefs, sourceHTML, filmHTML, wireFilm, view };
 })(window.L);

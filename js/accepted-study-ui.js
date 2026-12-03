@@ -112,11 +112,11 @@ function apply(){
  main.querySelectorAll('.exam-tools').forEach(el=>el.hidden=true);
  main.querySelectorAll('a[href="#practice"]').forEach(a=>a.href='#'+scope);
  if(/^#(?:exam2|final)\/topic\//.test(location.hash)||/^#guide\/c/.test(location.hash))decorateLesson();if(!final)augmentProgress();
- main.querySelectorAll('[data-focus-reading]').forEach(card=>{
+ if(!final)main.querySelectorAll('[data-focus-reading]').forEach(card=>{
   const plan=L.studyOutlineData.focus[card.dataset.focusReading];
   if(plan)L.studyOutline.annotate(card.querySelector('.e2-note-group'),plan.groups[card.dataset.focusGroup]||plan);
  });
- main.querySelectorAll('[data-focus-summary]').forEach(card=>{
+ if(!final)main.querySelectorAll('[data-focus-summary]').forEach(card=>{
   const plan=L.studyOutlineData.focus[card.dataset.focusSummary];
   if(plan?.summary)L.studyOutline.annotate(card.querySelector('.e2-focus-skills'),plan.summary);
  });
