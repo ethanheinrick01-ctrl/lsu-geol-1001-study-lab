@@ -1090,7 +1090,7 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "w3b": {
-    "q": "Compare the dashed water table near the banks in A and B. Which statement fits section B?",
+    "q": "Follow the arrows below the stream in cross section B. Which statement describes the exchange?",
     "choices": [
       "Stream water moves into the aquifer.",
       "Groundwater moves into the stream.",
@@ -1270,7 +1270,7 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "s1a": {
-    "q": "Compare the starting and later blocks in the lecture images. Which change identifies spheroidal weathering?",
+    "q": "Compare the lower and upper class photographs. Which change accounts for the shape of the upper rock?",
     "choices": [
       "Corners and edges retreat around a rounded core.",
       "The block separates along one flat plane.",
@@ -1288,7 +1288,7 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "s1c": {
-    "q": "Look at the starting block in the lecture sequence. Which visible feature records the original joint pattern?",
+    "q": "Look at the lower class photograph. Which feature shows how joints originally divided the outcrop?",
     "choices": [
       "Flat faces meet along angular edges.",
       "A smooth curved rind surrounds the core.",

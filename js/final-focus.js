@@ -27,11 +27,7 @@
     6:[plate('ch8-slide-091','Chapter 8 slide 91 · shale-derived textures'),plate('ch8-slide-098','Chapter 8 slide 98 · metamorphic conditions')],
     7:[plate('ch12-slide-009','Chapter 12 slide 9 · earthquake-depth distribution')],
     8:[plate('ch9-slide-035','Chapter 9 slide 35 · evidence for Earth’s age')],
-    9:[plate('ch10-slide-056','Chapter 10 slide 56 · Gulf salt'),plate('ch9-slide-004','Chapter 9 slide 4 · stratigraphic sequence')],
-    17:[figure('chapter17/stream-exchange-final','Two stream sections with well levels and flow arrows','Practice cross sections · A and B share the same vertical scale. Follow the arrows through each streambed.'),figure('chapter17/lake-exchange','Numbered locations around a lake and stream','Chapter 17 Connect · groundwater and surface-water exchange')],
-    18:[figure('chapter13/fig-26','Two Pacific maps with the equator across the middle and South America at right','Chapter 13 slide 26 · map A on the left, map B on the right. Compare the eastern equatorial Pacific.')],
-    19:[figure('chapter18/18.02.a1','Layers arch over a fold with a crest in the middle','Exploring Geology · Fig. 18.02.a1 · folded beds'),figure('chapter18/salt-closure','Numbered locations in beds beside a salt body','Chapter 18 Connect · numbered salt-dome section')],
-    20:[figure('lecture15/s17-i43','A block bounded by three sets of planar faces','Chapter 15 slide 17 · starting geometry'),figure('lecture15/s17-i45','A rounded core from the same sequence','Chapter 15 slide 17 · later geometry')]
+    9:[plate('ch10-slide-056','Chapter 10 slide 56 · Gulf salt'),plate('ch9-slide-004','Chapter 9 slide 4 · stratigraphic sequence')]
   };
   const scenarios = [
     {letter:'w', title:'Groundwater', stem:'Trace water through an unconfined aquifer to a stream. Use head and the direction of flow to support each conclusion.', prompt:'The stream surface is at 28 m. A nearby shallow well in the same unconfined aquifer stands at 31 m. Describe the saturated zone, the direction of exchange and a source of recharge.', model:'Pores below the water table are saturated. The well has higher head than the stream, so water can flow from the aquifer into this gaining reach. Precipitation that infiltrates to the water table can recharge the aquifer.', rubric:['Locates the saturated zone below the water table.','Uses 31 m versus 28 m to justify flow toward the stream.','Identifies the stream as gaining.','Identifies infiltration reaching the aquifer as recharge.']},
@@ -53,7 +49,7 @@
   const units=reading.units.map((entry,i)=>{
     const id='FINAL-'+String(i+1).padStart(2,'0'), ps=entry.keys.map(key=>points.get(key));
     const links=[...new Set(ps.map(p=>p.route))].map(studyTopic).filter(Boolean);
-    return Object.assign({},entry,{id,n:i+1,order:i+1,members:[id],points:ps,topics:links,filmTopic:studyTopic(entry.film),sections:[...new Set(ps.map(p=>p.section))],extraSources:ps.map(p=>sourcesFor(p)[0]),figures:figures[i+1]||[],checks:[],skills:[],search:entry.coverage+' '+ps.map(p=>p.label+' '+p.title+' '+p.term).join(' ')});
+    return Object.assign({},entry,{id,n:i+1,order:i+1,members:[id],points:ps,topics:links,filmTopic:studyTopic(entry.film),sections:[...new Set(ps.map(p=>p.section))],extraSources:ps.map(p=>sourcesFor(p)[0]),figures:L.finalClassFigures.get(entry.figureKey)||figures[i+1]||[],checks:[],skills:[],search:entry.coverage+' '+ps.map(p=>p.label+' '+p.title+' '+p.term).join(' ')});
   });
   // Use the published bank as immutable source material. Final answers are snapshotted under Final-only IDs.
   const known=new Map(L.ITEMS.map(it=>[it.id,it]));
@@ -72,15 +68,8 @@
       item.sourceItem=prior.id;
     } else {
       item={t:'mc',q:record.q,o:record.choices.map((t,i)=>({t,ok:i===0})),x:p.body};
-      // The evidence used in a question stays visible before checking; the interpretation belongs in feedback.
-      if(short==='p3'&&(variant==='a'||variant==='c'))item.media=figures[19][1];
-      else if(short==='p3'&&variant==='b')item.media=figures[19][0];
-      if(['e2','e3'].includes(short))item.media=figures[18][0];
-      if(short==='w3')item.media=figures[17][0];
-      if(['s1','s2','s3'].includes(short))item.media=figures[20];
-      if(short==='s1')item.classFigure='spheroidal-weathering';
-      if(short==='p3'||short==='e2'||short==='e3'||short==='w3')item.classFigure=unit.privateKey;
     }
+    if(unit.figureKey)item.classFigure=unit.figureKey;
     Object.assign(item,{id,examId:'final',c:p.concept,focusSection:unit.n,masteryRoot:'final-'+p.key,s:[...new Set(sourcesFor(p).concat(item.s||[]))],tier:2});
     items[id]=item;
     return id;
@@ -110,7 +99,7 @@
     });
     scenarios.forEach((s,i)=>{
       const unit=units[16+i],p=unit.points[0],written='final-investigation-'+s.letter+'-explain';
-      items[written]={id:written,t:'teach',q:s.prompt,model:s.model,rubric:s.rubric,c:p.concept,s:sourcesFor(p),examId:'final',focusSection:unit.n,tier:2,media:unit.figures,classFigure:unit.privateKey,masteryRoot:written};
+      items[written]={id:written,t:'teach',q:s.prompt,model:s.model,rubric:s.rubric,c:p.concept,s:sourcesFor(p),examId:'final',focusSection:unit.n,tier:2,classFigure:unit.figureKey,masteryRoot:written};
       groups.push(group(41+i,'inv',s.title,s.stem,unit.points.map(pt=>mckey(pt.key,'c')).concat(written),5));
     });
     forms[form]={description:mockDescriptions[form],groups};
@@ -144,7 +133,6 @@
   }
   function wireFilm(main,unit){
     if(!unit)return;
-    if(unit.privateKey)L.finalClassFigures?.panel(main,unit.privateKey);
     const t=unit.filmTopic;if(!t)return;
     if(t.scope==='final')L.finalExam.wireFilm(main,L.finalExam.topic(t.id));
     else if(t.scope==='exam1')L.animatedDiagrams.wire(main);

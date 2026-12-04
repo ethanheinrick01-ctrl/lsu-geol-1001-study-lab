@@ -53,6 +53,11 @@
     h.push(caseHeader(it, cfg));
     h.push('<div class="prompt">' + it.q + '</div>');
     if (it.media) h.push(mediaHTML(it.media, { reveal: locked }));
+    if (it.examId === 'final' && it.focusSection) {
+      // Older saved prompts keep their own illustrations alongside the class pair.
+      var figureKey = it.classFigure || L.finalFocus?.focusUnit(it.focusSection)?.figureKey;
+      if (figureKey && figureKey !== cfg.sharedFigureKey) h.push(L.finalClassFigures.html(figureKey));
+    }
     if((it.wordBank||it.practiceTrack==='e2-brittle')&&it.t==='match')h.push('<div class="'+(it.practiceTrack==='e2-brittle'?'bd-wordbank':'infobox wordbank')+'" aria-label="Word bank"><b>Word bank</b><div class="row">'+cfg.rights.map(function(term){return '<span class="badge">'+esc(term)+'</span>';}).join('')+'</div></div>');
     h.push('<div class="answer"></div><div class="actions"></div><div class="feedback" aria-live="polite"></div></div>');
     host.innerHTML = h.join('');

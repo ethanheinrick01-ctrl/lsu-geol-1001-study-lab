@@ -669,7 +669,7 @@ window.L.FINAL_FOCUS_READING = {
       "term": "Gaining stream",
       "meaning": "a stream that receives water from the adjacent aquifer",
       "body": "Read the arrows across the streambed from the stream’s perspective. Arrows into the channel indicate groundwater discharge. Arrows away from the channel indicate a losing stream that supplies water to the subsurface.",
-      "checkpoint": "Cover the caption, name the exchange, then explain which side had the higher head.",
+      "checkpoint": "Follow the arrows on each side of the stream, name the exchange, then explain which side had the higher head.",
       "refs": [
         "Chapter 17, §§17.4–17.5",
         "November 24 groundwater lesson"
@@ -766,7 +766,7 @@ window.L.FINAL_FOCUS_READING = {
       "title": "Read an anticline and a salt flank",
       "term": "Structural trap",
       "meaning": "a closed geometry that concentrates buoyant hydrocarbons beneath or against a seal",
-      "body": "On the class fold, D lies in permeable limestone at the crest under shale. In the salt-dome section, location 4 lies in sandstone against the impermeable salt flank. Read each key and follow the bed before choosing a location.",
+      "body": "On the class fold, D lies in permeable limestone at the crest under shale. In the salt-dome section, location 4 lies in sandstone against the impermeable salt flank. Follow the same reservoir bed updip to see where the pathway closes.",
       "checkpoint": "Use the reservoir and its seal to explain why the accumulation sits at the crest or against the flank.",
       "refs": [
         "Chapter 18, §§18.1–18.2",
@@ -991,7 +991,7 @@ window.L.FINAL_FOCUS_READING = {
         "w2",
         "w3"
       ],
-      "privateKey": "groundwater"
+      "figureKey": "groundwater"
     },
     {
       "title": "El Niño and La Niña",
@@ -1002,7 +1002,7 @@ window.L.FINAL_FOCUS_READING = {
         "e2",
         "e3"
       ],
-      "privateKey": "el-nino-la-nina"
+      "figureKey": "el-nino-la-nina"
     },
     {
       "title": "Petroleum reservoirs and accumulation",
@@ -1013,7 +1013,7 @@ window.L.FINAL_FOCUS_READING = {
         "p2",
         "p3"
       ],
-      "privateKey": "petroleum"
+      "figureKey": "petroleum"
     },
     {
       "title": "Spheroidal weathering",
@@ -1024,7 +1024,7 @@ window.L.FINAL_FOCUS_READING = {
         "s2",
         "s3"
       ],
-      "privateKey": "spheroidal-weathering"
+      "figureKey": "spheroidal-weathering"
     }
   ]
 };
