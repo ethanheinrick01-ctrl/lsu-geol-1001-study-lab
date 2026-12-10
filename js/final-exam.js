@@ -79,7 +79,7 @@
   function sourceHTML(item) {
     const citations = (item.s || item.src || []).map(code => {
       const { loc, src } = L.srcParse(code);
-      const reference = src?.f.startsWith('https://') ? '<a href="' + esc(src.f) + '">Read report</a>' : '';
+      const reference = typeof src?.f === 'string' && src.f.startsWith('https://') ? '<a href="' + esc(src.f) + '">Read report</a>' : '';
       return '<li>' + esc(src ? src.t : code) + (loc ? ' · ' + esc(loc) : '') + (reference ? ' · ' + reference : '') + '</li>';
     });
     return '<details class="e2-source"><summary>Course sources</summary><ul>' + citations.join('') + '</ul></details>';

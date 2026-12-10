@@ -206,11 +206,23 @@
     host.querySelectorAll('button.opt,select,input,textarea,.orderlist button').forEach(function (b) { b.disabled = true; });
     var act = host.querySelector('.actions'); if (act) act.innerHTML = '';
     if(it.practiceTrack==='e2-brittle'&&it.t==='match')host.querySelectorAll('.answer select').forEach(function(sel,i){sel.classList.add(resp&&resp[i]===it.pairs[i][1]?'bd-right':'bd-wrong');});
+    var explanationShown = false;
     if (it.o) host.querySelectorAll('.opt').forEach(function (b) {
       var oi = +b.getAttribute('data-oi'), o = it.o[oi], chosen = Array.isArray(resp) ? resp.indexOf(oi) >= 0 : resp === oi;
       if (o.ok) b.classList.add('right'); else if (chosen) b.classList.add('wrong');
       var tag = o.ok ? (chosen ? '✓ Your answer: correct' : '✓ Correct answer') : (chosen ? '✗ Your answer' : '');
-      var why = o.w && !(cfg && cfg.compactReasons) ? '<span class="why">' + (tag ? '<b>' + tag + '.</b> ' : '') + esc(o.w) + '</span>' : (tag ? '<span class="why"><b>' + tag + '.</b></span>' : '');
+      var reason = cfg && cfg.compactReasons ? '' : o.w;
+      if (it.examId === 'final' && tag) {
+        reason = L.finalWalkthrough?.optionReason?.(it, o) || o.w;
+        if (!reason && chosen && !explanationShown && it.x) {
+          // Older course checks store a single explanation on the question.
+          var summary = document.createElement('div');
+          summary.innerHTML = it.x;
+          reason = summary.textContent;
+          explanationShown = true;
+        }
+      }
+      var why = tag || reason ? '<span class="why">' + (tag ? '<b>' + tag + '.</b> ' : '') + (reason ? esc(reason) : '') + '</span>' : '';
       b.querySelector('.tx').insertAdjacentHTML('beforeend', why);
     });
     var verdict = g.blank ? 'Not answered' : g.ok ? 'Correct' : (g.sc > 0 ? 'Partly correct (' + Math.round(g.sc * 100) + '%), scored as incorrect' : 'Incorrect');
@@ -225,7 +237,7 @@
     if (it.t === 'match') h.push('<table class="t small"><tr><th>Item</th><th>Your match</th><th>Correct answer</th></tr>' + it.pairs.map(function (p, i) { var r = resp && resp[i]; return '<tr><td>' + esc(p[0]) + '</td><td class="' + (r === p[1] ? 'okc' : 'noc') + '">' + (r === p[1] ? '✓ ' : '✗ ') + esc(r || 'n/a') + '</td><td class="okc">' + esc(p[1]) + '</td></tr>'; }).join('') + '</table>');
     if (it.t === 'order') h.push('<p>Correct sequence:</p><ol class="small">' + it.seq.map(function (s, i) { var ok = resp && resp[i] === s; return '<li class="' + (ok ? 'okc' : 'noc') + '">' + (ok ? '✓ ' : '✗ ') + esc(s) + (ok ? '' : ' <span class="muted">(you had: ' + esc(resp ? resp[i] : 'n/a') + ')</span>') + '</li>'; }).join('') + '</ol>');
     if (it.t === 'parts') h.push('<table class="t small"><tr><th>Part</th><th>You</th><th>Key</th><th>Why</th></tr>' + it.parts.map(function (p, i) { var r = resp && resp[i]; return '<tr><td>' + esc(p.label) + '</td><td class="' + (r === p.a ? 'okc' : 'noc') + '">' + (r === p.a ? '✓ ' : '✗ ') + esc(r || 'n/a') + '</td><td>' + esc(p.a) + '</td><td>' + esc(p.why || '') + '</td></tr>'; }).join('') + '</table>');
-    if (it.x) h.push('<p class="expl">' + it.x + '</p>');
+    if (it.x && !explanationShown) h.push('<p class="expl">' + it.x + '</p>');
     if(L.exam2)h.push(L.exam2.sourceHTML(it));
     if (it.media && it.media.kind === 'svg' && it.revealMedia) { var md = host.querySelector('.media.svgm'); if (md) md.outerHTML = mediaHTML(it.media, { reveal: true }); }
     h.push('<div class="srcline">' + srcChips(it.s) + ' ' + tierBadge(it.tier) + (it.focusSection ? ' <a class="small" href="#final/focus/'+it.focusSection+'">Open Focus section</a>' : it.sec ? ' <a class="small" href="#guide/' + it.sec + '">Open guide section</a>' : '') + '</div></div>');

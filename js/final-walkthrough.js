@@ -4,6 +4,16 @@
   const esc = L.util.esc;
   const rows = L.FINAL_WALKTHROUGH;
   const byNumber = new Map(rows.map(row => [row.number, row]));
+  const byStem = new Map(rows.map(row => [row.stem, row]));
+
+  // Resolve against the saved wording so past attempts receive the matching explanation.
+  function optionReason(item, option) {
+    const row = byStem.get(item.q);
+    if (!row?.reasons) return '';
+    if (option.ok) return option.t === row.answer ? row.reasons[0] : '';
+    const index = row.distractors.indexOf(option.t);
+    return index < 0 ? '' : row.reasons[index + 1];
+  }
   const figures = {
     2: ['assets/img/slides/l3-slide-40.jpg', 'Paired magnetic bands on opposite sides of a ridge', 'Lecture 3 · slide 40'],
     5: ['assets/img/slides/l1b-slide-16.jpg', 'Blocks of different sizes floating in water', 'Lecture 1b · slide 16'],
@@ -93,5 +103,5 @@
       '<div class="row"><a class="btn pri" href="#final/sets">Walkthrough mock</a><a class="btn" href="#final/ilea">ILEA Focus · four investigations</a></div></section>';
   }
 
-  L.finalWalkthrough = {build,focusId,progress,note,tracker};
+  L.finalWalkthrough = {build,focusId,progress,note,tracker,optionReason};
 })(window.L);
