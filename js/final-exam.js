@@ -165,6 +165,15 @@
   function view(main, args) {
     const page = args[0], ch = Number(args[1]), available = L.EXAMS.final.available;
     const t = page === 'topic' ? topic(args[1]) : page === 'guide' ? topics.find(t => t.sec === args[1]) : null;
+    if (['ilea','focus','take','sets'].includes(page) && !L.finalWorksheets.loaded) {
+      const route = location.hash;
+      L.finalWorksheets.ready.then(() => { if (location.hash===route) L.app.route(); });
+      return;
+    }
+    if (page === 'ilea') {
+      L.finalWorksheets.page(main);
+      return;
+    }
     if (['focus','sets','take','result'].includes(page)) {
       L.finalFocus.view(main, args);
       return;

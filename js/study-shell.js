@@ -130,7 +130,7 @@
       if (!unit) return;
       h1.before(element('p', 'shared-crumb', '<a href="#'+scopeId()+'/focus">Exam focus</a> / Section ' + esc(unit.order)));
       h1.textContent = unit.title;
-      const original = main.querySelector('[data-focus-practice]');
+      const original = (scopeId()==='final' && main.querySelector('[data-walkthrough-section],[data-walkthrough-worksheet]')) || main.querySelector('[data-focus-practice]');
       if (original) {
         const action = element('div', 'row shared-focus-actions', '<button class="btn pri" type="button">' + esc(original.textContent) + '</button>');
         action.querySelector('button').onclick = () => original.click(); h1.after(action);
@@ -161,7 +161,7 @@
       overview.querySelector(':scope > p:not(.small)')?.remove();
       if (lead) lead.after(overview);
       const mockLink = mock.querySelector('a');
-      mockLink.textContent = 'Mock exams · '+(scopeId()==='final'?'40 + 4':'35 + 9');
+      mockLink.textContent = scopeId()==='final' ? 'Walkthrough mock · 40 + 4' : 'Mock exams · 35 + 9';
       overview.querySelector('.row').append(mockLink); mock.remove();
       const saved = main.querySelector('#examSave');
       if (saved) overview.append(saved);

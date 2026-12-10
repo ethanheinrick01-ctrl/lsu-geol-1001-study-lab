@@ -105,6 +105,7 @@
     forms[form]={description:mockDescriptions[form],groups};
   });
   // Phrases selected for individual review points. A changed sentence simply keeps its original text.
+  forms.Walkthrough = L.finalWalkthrough.build(units, items, group);
   const emphasis={q2:'New crust forms at the ridge and moves outward on both sides.',q5:'the thicker one extends both higher above and farther below the surface',q7:'Slow cooling at depth gives early crystals time to grow.',q10:'Adding water shifts the solidus to a lower temperature.',q15:'slate, phyllite, schist and gneiss',q17:'A band of increasing depths records the direction of dip.',q23:'Evaporation concentrated the brine and left salt.',q30:'Slower flow along the inner bank deposits sediment.',q32:'Slightly acidic water dissolves calcite',q33:'Growing ice reflects more sunlight and amplifies cooling.',q35:'Heavy coastal pumping lowers that head',q37:'connected pathways for migration',q39:'lignite, subbituminous coal, bituminous coal and anthracite',w2:'Water flows from higher head toward lower head.',e2:'Weaker trade winds allow warm water to extend farther east.',p1:'approximately 60–150 °C',s3:'Corners retreat fastest, then edges, then faces.'};
   function markedBody(p){
     const body=esc(p.body), phrase=emphasis[p.key];
@@ -119,9 +120,10 @@
     return ' is ';
   }
   function readingHTML(unit){
+    const recall = L.finalWalkthrough.progress();
     const parts=unit.points.map(p=>{
       const spot=p.key==='q12'?'The projected review explicitly lists this topic. The separate spoken cue between shoreline change and grain transport is indistinct.':'';
-      return '<section class="card pilot-section-card e2-focus-lesson" data-focus-reading="'+unit.n+'"><section class="e2-note-group"><p class="eyebrow">'+esc(p.label)+'</p><h2 class="e2-note-heading">'+esc(p.title)+'</h2><ul class="e2-note-points"><li><mark class="pilot-term">'+esc(p.term)+'</mark>'+definitionVerb(p)+'<mark class="study-definition">'+esc(p.meaning)+'</mark>.</li><li>'+markedBody(p)+'</li><li class="pilot-checkpoint"><b class="pilot-check-label">Check your reasoning</b>'+esc(p.checkpoint)+'</li>'+(spot?'<li class="pilot-checkpoint"><b class="pilot-check-label">Source note</b>'+esc(spot)+'</li>':'')+'</ul></section><div class="pilot-card-source"><details class="e2-source"><summary>Course sources</summary><ul><li>December 3 final review · '+esc(p.label)+'</li>'+p.refs.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></details></div><footer class="pilot-section-practice"><button class="btn pri" data-focus-practice="'+unit.id+'">Check this Focus section</button></footer></section>';
+      return '<section class="card pilot-section-card e2-focus-lesson" data-focus-reading="'+unit.n+'"><section class="e2-note-group"><p class="eyebrow">'+esc(p.label)+'</p><h2 class="e2-note-heading">'+esc(p.title)+'</h2><ul class="e2-note-points"><li><mark class="pilot-term">'+esc(p.term)+'</mark>'+definitionVerb(p)+'<mark class="study-definition">'+esc(p.meaning)+'</mark>.</li><li>'+markedBody(p)+'</li><li class="pilot-checkpoint"><b class="pilot-check-label">Check your reasoning</b>'+esc(p.checkpoint)+'</li>'+(spot?'<li class="pilot-checkpoint"><b class="pilot-check-label">Source note</b>'+esc(spot)+'</li>':'')+'</ul>'+L.finalWalkthrough.note(p,recall)+'</section><div class="pilot-card-source"><details class="e2-source"><summary>Course sources</summary><ul><li>December 3 final review · '+esc(p.label)+'</li>'+p.refs.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></details></div><footer class="pilot-section-practice"><button class="btn pri" data-focus-practice="'+unit.id+'">Practice supporting concepts</button></footer></section>';
     }).join('');
     return L.studyOutline.keyHTML(unit.points.some(p=>emphasis[p.key]&&p.body.includes(emphasis[p.key])),true)+'<div class="pilot-reading-stack">'+parts+'</div>';
   }
@@ -143,11 +145,17 @@
     }
   }
   function intro(){
-    return '<p class="lede">Work through the 40 numbered topics and the four investigations from the December 3 review. Related topics share a section. Practice each investigation in the order it was discussed in class.</p><details class="card"><summary>Review scope and investigation order</summary><p>Multiple choice is worth 80 points. The four investigations together are worth 20. Their spoken order was groundwater, El Niño and La Niña, petroleum, then spheroidal weathering. The slides number those topics 4, 1, 3 and 2, respectively.</p></details>';
+    return L.finalWalkthrough.tracker()+'<p class="lede">Work through the 40 numbered topics and the four investigations from the December 3 review. Related topics share a section. Practice each investigation in the order it was discussed in class.</p><details class="card"><summary>Review scope and investigation order</summary><p>Multiple choice is worth 80 points. The four investigations together are worth 20. Their spoken order was groundwater, El Niño and La Niña, petroleum, then spheroidal weathering. The slides number those topics 4, 1, 3 and 2, respectively.</p></details>';
   }
   function setsHTML(active,score,status,nav){
-    const runs=L.store.load().examRuns.filter(r=>r.examId==='final'&&r.blueprint==='40mc-4inv-80-20');
-    return '<p class="eyebrow">December 3 cumulative review</p><h1>Final Exam · Mocks</h1>'+nav+status+'<p class="lede">40 multiple-choice questions × 2 points, followed by four investigations worth 20 points in total.</p><section class="card"><h2>Practice the reviewed structure</h2><p>Each form uses a different set of 40 multiple-choice questions. The four figure investigations recur so you can practice interpreting the evidence again. Write the explanation before opening the rubric. First answers and corrections are saved separately.</p><p>'+esc(practiceNote)+'</p></section>'+(active&&score(active).unanswered?'<section class="card"><h2>Continue your saved mock</h2><button class="btn pri" data-e2-final-run="'+esc(active.id)+'">Resume '+esc(active.title)+'</button></section>':'')+'<div class="exam-sets">'+Object.keys(forms).map(k=>'<article class="card"><h2>Form '+k+'</h2><p>44 question groups · 80 MC points + 20 investigation points.</p><p>'+mockDescriptions[k]+'</p><p class="small muted">'+runs.filter(r=>r.form===k).length+' saved run(s).</p><button class="btn pri" data-e2-final-start="'+k+'">Start form '+k+'</button></article>').join('')+'</div><details class="card"><summary>Point-by-point review coverage</summary><ol>'+forms.A.groups.map(g=>'<li>'+esc(g.title)+'</li>').join('')+'</ol><a href="#final/focus">Open the complete focus map</a></details>';
+    const resume = active && active.blueprint==='40mc-4inv-80-20' && score(active).unanswered
+      ? '<p><button class="btn" data-e2-final-run="'+esc(active.id)+'">Resume '+esc(active.title)+'</button></p>' : '';
+    return '<p class="eyebrow">December 3 cumulative review</p><h1>Final Exam · Walkthrough mock</h1>'+nav+status+
+      '<section class="card"><h2>Walkthrough mock</h2><p>40 multiple-choice questions in review order, followed by four written investigations. Multiple choice is worth 80 points and the investigations are worth 20.</p>'+
+      '<button class="btn pri" data-e2-final-start="Walkthrough">Start walkthrough mock</button> '+resume+
+      '<div class="row"><a href="#final/ilea">ILEA Focus and original worksheets</a><a href="#final/history">Saved mock attempts</a></div></section>'+
+      '<details class="card"><summary>How this mock follows the review</summary><p>The question targets follow the December 3 walkthrough. Each Focus note gives the corresponding evidence and answer. Q12 relies on the projected outline. Practice scoring assigns five points per investigation.</p><ol>'+
+      forms.Walkthrough.groups.map(g=>'<li>'+esc(g.title)+'</li>').join('')+'</ol></details>';
   }
   function missedMocks(){
     return L.store.load().examRuns.filter(r=>r.examId==='final'&&r.blueprint==='40mc-4inv-80-20').map(r=>({id:r.id,title:r.title,count:Object.values(r.answers).filter(a=>{const last=L.exam1.latest(a);return last?.grade&&!last.grade.ok;}).length})).filter(r=>r.count).reverse();
