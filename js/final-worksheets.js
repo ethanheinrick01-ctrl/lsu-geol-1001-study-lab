@@ -64,7 +64,10 @@
 
   function picture(key) {
     const page = pages[key];
-    if (!page) return L.finalClassFigures.html(key);
+    if (!page) {
+      const figure = cases.find(c => c.key === key)?.textbookFigure;
+      return (figure ? L.itemUI.mediaHTML(figure) : '') + L.finalClassFigures.html(key);
+    }
     if (!imageURLs.has(key)) {
       const [header,encoded] = page.image.split(',');
       const bytes = Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0));
