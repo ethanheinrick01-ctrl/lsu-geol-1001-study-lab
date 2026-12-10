@@ -521,3 +521,32 @@ window.L.FINAL_WALKTHROUGH = [
     ]
   }
 ];
+
+// Some earlier Focus questions stored a citation or a verdict in place of a choice explanation.
+window.L.FINAL_SUPPORTING_CHOICE_REASONS = {
+  "East Africa shows a down-dropped valley, volcanoes, and shallow earthquakes within a continent. What stage of plate evolution does it represent, and what could it become?": {
+    "A continental rift that could become a narrow sea, then an ocean": "Extension stretches and thins the continent. If rifting continues, a spreading center can form and produce oceanic crust.",
+    "A continental collision that will eventually build a mountain belt like the Himalaya": "A collision shortens and thickens crust. The down-dropped rift valley records extension.",
+    "A transform boundary becoming a trench": "Transform faults accommodate sideways motion. A down-dropped valley between normal faults records two sides pulling apart.",
+    "A hot-spot chain that will stop moving": "A volcanic chain can form over a hot spot, but it does not account for the elongated fault-bounded valley and stretched continental crust."
+  },
+  "Why does silica-rich magma resist flow?": {
+    "Si-O tetrahedra link into long chains that do not move easily past one another": "Silica tetrahedra link into chains and networks. The linked structures make it harder for parts of the melt to slide past one another.",
+    "Silica is heavier than iron": "Density measures mass per volume. The question asks about resistance to flow, which increases as silica structures link together.",
+    "Silica-rich magma is always hotter, and hotter magma is thicker": "Heating generally makes magma flow more easily. Silica increases viscosity because its tetrahedra can link into larger structures.",
+    "Silica makes more gas bubbles": "Even melts with similar gas content can have different viscosities. Linked silica structures resist flow and can then make it harder for bubbles to escape."
+  },
+  "Two magmas contain the same amount of dissolved gas. One is rhyolitic, one basaltic. Which is more likely to erupt explosively, and why?": {
+    "The rhyolitic magma, because its viscosity traps the gas": "Bubbles have more difficulty escaping the more viscous rhyolitic melt. Expanding gas can then build enough pressure to fragment the magma."
+  },
+  "Which magma would be the most viscous?": {
+    "A relatively cool, crystal-rich, silica-rich magma with little water": "Cooling, abundant suspended crystals, and linked silica structures all hinder flow. Less dissolved water also favors higher melt viscosity.",
+    "A very hot, crystal-poor basaltic magma": "Higher temperature allows easier flow, and a crystal-poor basalt has fewer suspended solids and less-linked silicate structures to impede it."
+  },
+  "During a regression, where do shoreline environments shift?": {
+    "Toward the interior of the land": "An inland shift would flood former land. During regression the sea retreats and the shoreline moves out over former seafloor."
+  },
+  "In an upright continuous succession, coastal sand overlies offshore mud. Which trend is most consistent?": {
+    "The entire sequence is an unconformity": "An unconformity requires missing time from erosion or nondeposition. A continuous shift from offshore mud to coastal sand records shallowing at this site."
+  }
+};

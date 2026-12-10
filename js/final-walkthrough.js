@@ -9,7 +9,7 @@
   // Resolve against the saved wording so past attempts receive the matching explanation.
   function optionReason(item, option) {
     const row = byStem.get(item.q);
-    if (!row?.reasons) return '';
+    if (!row?.reasons) return L.FINAL_SUPPORTING_CHOICE_REASONS?.[item.q]?.[option.t] || '';
     if (option.ok) return option.t === row.answer ? row.reasons[0] : '';
     const index = row.distractors.indexOf(option.t);
     return index < 0 ? '' : row.reasons[index + 1];
