@@ -1027,12 +1027,12 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "w1a": {
-    "q": "A shallow well taps an unconfined sand aquifer. What does the water level in the well approximate?",
+    "q": "What does the dashed line on the cut face mark?",
     "choices": [
-      "The local water table",
+      "The water table",
       "The top of bedrock",
-      "The base of the aquifer",
-      "The surface of the highest hill"
+      "The streambed",
+      "The base of the aquifer"
     ]
   },
   "w1b": {
@@ -1054,21 +1054,21 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "w2a": {
-    "q": "Water levels in nearby wells are 62 m and 54 m above sea level in the same aquifer. Which direction should water flow?",
+    "q": "Which path from the hillside adds water to the saturated zone?",
     "choices": [
-      "From the 62 m head toward the 54 m head",
-      "From the 54 m head toward the 62 m head",
-      "From the shallower borehole toward the deeper borehole regardless of head",
-      "Parallel to the water-table contours between them"
+      "Rain percolates down to the water table.",
+      "Runoff enters the surface channel.",
+      "A stream carries runoff to the lake.",
+      "Groundwater rises into surface water."
     ]
   },
   "w2b": {
-    "q": "Recharge enters an upland aquifer and emerges at a valley spring. Which observation marks discharge?",
+    "q": "Where does the broad arrow in the saturated zone carry water?",
     "choices": [
-      "Groundwater crosses the land surface at the spring.",
-      "Water enters open pores through an upland soil.",
-      "Water moves between two saturated sand grains.",
-      "Rain falls on the hilltop above the recharge area."
+      "From the hillside toward the lowland",
+      "From the lake toward the hilltop",
+      "From the stream along the land surface",
+      "From the hillside into the atmosphere"
     ]
   },
   "w2c": {
@@ -1081,30 +1081,30 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "w3a": {
-    "q": "Study section A in the two stream cross sections. What does the flow across the bed show?",
+    "q": "What does the upward arrow beneath the lake show?",
     "choices": [
-      "The stream gains groundwater.",
-      "The stream loses water to the aquifer.",
-      "The stream is isolated from the aquifer.",
-      "Flow runs parallel to the streambed."
+      "Groundwater discharges into surface water.",
+      "Surface water recharges the aquifer.",
+      "Rain runs downhill along the channel.",
+      "Lake water evaporates from the surface."
     ]
   },
   "w3b": {
-    "q": "Follow the arrows below the stream in cross section B. Which statement describes the exchange?",
+    "q": "If the downward arrow beneath the lake occurred at a streambed, what would the stream be doing?",
     "choices": [
-      "Stream water moves into the aquifer.",
-      "Groundwater moves into the stream.",
-      "Stream stage equals head at every well.",
-      "Water moves through the aquifer parallel to the streambed."
+      "Losing water to the aquifer",
+      "Gaining water from the aquifer",
+      "Carrying groundwater uphill",
+      "Receiving only surface runoff"
     ]
   },
   "w3c": {
-    "q": "Use the flow arrows in stream sections A and B. Which pairing describes the exchange?",
+    "q": "At a streambed, how would you interpret the two vertical flow directions shown below the lake?",
     "choices": [
-      "A gains groundwater and B loses water.",
-      "A loses water and B gains groundwater.",
-      "Both reaches receive groundwater.",
-      "Both reaches supply water to the aquifer."
+      "Upward flow feeds the stream and downward flow feeds the aquifer.",
+      "Upward flow feeds the aquifer and downward flow feeds the stream.",
+      "Both directions recharge the aquifer through the bed.",
+      "Both directions discharge groundwater into the stream."
     ]
   },
   "e1a": {
@@ -1216,12 +1216,12 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "p2a": {
-    "q": "A well passes downward through a closed trap containing gas, oil and water. Which order is expected?",
+    "q": "Which layer in the block serves as the seal for the dark petroleum accumulation?",
     "choices": [
-      "Gas, oil, water",
-      "Oil, gas, water",
-      "Water, oil, gas",
-      "Gas, water, oil"
+      "The pale bed directly above the dark patch",
+      "The speckled bed containing the patch",
+      "The deep bed beneath the speckled layer",
+      "The exposed rock across the mountain surface"
     ]
   },
   "p2b": {
@@ -1243,12 +1243,12 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "p3a": {
-    "q": "On the numbered salt-dome section, where does a permeable reservoir close against the salt?",
+    "q": "What fold do the beds make beneath the dark petroleum patch?",
     "choices": [
-      "Location 4",
-      "Location 1",
-      "Location 2",
-      "Location 3"
+      "An anticline",
+      "A syncline",
+      "A monocline",
+      "An overturned syncline"
     ]
   },
   "p3b": {
@@ -1261,12 +1261,12 @@ window.L.FINAL_FOCUS_QUESTIONS = {
     ]
   },
   "p3c": {
-    "q": "Trace the dipping reservoir bed to the flank of the salt dome. What stops migration there?",
+    "q": "Follow the two migration arrows in the bed containing petroleum. Which path do they show?",
     "choices": [
-      "The sandstone meets a low-permeability salt barrier.",
-      "The sandstone becomes the deepest part of the basin.",
-      "The oil becomes denser as it reaches the dome.",
-      "The salt acts as a highly permeable reservoir."
+      "Updip from both flanks toward the crest",
+      "Downdip from the crest toward both flanks",
+      "Vertically through the overlying seal",
+      "Horizontally across the exposed surface"
     ]
   },
   "s1a": {

@@ -6,6 +6,9 @@
   }
 
   const pairs = {
+    'groundwater-review': [
+      image('groundwater-review', 1287, 691, 'Rain on a hillside, surface runoff to a lake, a dashed underground line and flow arrows above and below it.', 'Groundwater · Chapter 17, slide 13')
+    ],
     groundwater: [
       image('stream-a', 880, 217, 'Stream cross section with arrows on both banks pointing toward the channel.', 'Cross section A · Exploring Geology, §17.5D'),
       image('stream-b', 880, 263, 'Stream cross section with arrows extending down and away from the channel.', 'Cross section B · Exploring Geology, §17.5D')
@@ -13,6 +16,9 @@
     'el-nino-la-nina': [
       image('pacific-a', 489, 268, 'A red equatorial band extends across the Pacific to the coast of South America.', 'Map A · November 24 class activity'),
       image('pacific-b', 501, 268, 'Red water is concentrated in the western Pacific. A pale band extends west from South America.', 'Map B · November 24 class activity')
+    ],
+    'petroleum-review': [
+      image('petroleum-review', 970, 824, 'Block diagram with arched beds, oil-migration arrows on both flanks and a dark petroleum accumulation.', 'Petroleum migration · Chapter 18, slide 5')
     ],
     petroleum: [
       image('petroleum-fold', 201, 122, 'Cross section of rock layers arched into a fold. The figure labels five locations A through E.', 'Lettered fold · Chapter 18 Connect, question 4'),

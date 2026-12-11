@@ -636,11 +636,11 @@ window.L.FINAL_FOCUS_READING = {
       "title": "Locate the water table",
       "term": "Water table",
       "meaning": "the upper surface of the saturated zone in an unconfined aquifer",
-      "body": "Below the water table, connected pores are filled with water. Above it, pores generally contain both air and water. The land surface and water table can have different elevations.",
-      "checkpoint": "Draw the boundary through water levels in shallow observation wells.",
+      "body": "The dashed line on the cut face is the water table. Water fills the pore spaces below it. Above it the pores generally contain both air and water.",
+      "checkpoint": "Trace the dashed line under the hillside and lake. Describe the pore contents on either side.",
       "refs": [
-        "Chapter 17, §§17.4–17.5",
-        "November 24 groundwater lesson"
+        "Groundwater · Chapter 17, slide 13",
+        "December 3 review, lines 337–341 and 367–369"
       ],
       "route": "17.4",
       "section": "17.5",
@@ -652,11 +652,11 @@ window.L.FINAL_FOCUS_READING = {
       "title": "Trace recharge and discharge",
       "term": "Hydraulic head",
       "meaning": "the energy of groundwater expressed as a water-level elevation",
-      "body": "Water flows from higher head toward lower head. Recharge can carry water downward below a hill. Near a valley, groundwater can flow upward into a stream whose stage is below the adjacent groundwater head.",
-      "checkpoint": "Compare water elevations measured from the same datum on either side of a stream.",
+      "body": "Water flows from higher head toward lower head. Rain that infiltrates the hillside and reaches the saturated zone recharges the aquifer. Runoff takes the surface channel to the lake. The wide underground arrow points from the hill on the left toward the lowland on the right.",
+      "checkpoint": "Start at the rain arrows and trace the two routes water can take.",
       "refs": [
-        "Chapter 17, §§17.4–17.5",
-        "November 24 groundwater lesson"
+        "Groundwater · Chapter 17, slide 13",
+        "December 3 review, lines 337–341 and 367–369"
       ],
       "route": "17.5",
       "section": "17.5",
@@ -668,11 +668,11 @@ window.L.FINAL_FOCUS_READING = {
       "title": "Identify gaining and losing streams",
       "term": "Gaining stream",
       "meaning": "a stream that receives water from the adjacent aquifer",
-      "body": "Read the arrows across the streambed from the stream’s perspective. Arrows into the channel indicate groundwater discharge. Arrows away from the channel indicate a losing stream that supplies water to the subsurface.",
-      "checkpoint": "Follow the arrows on each side of the stream, name the exchange, then explain which side had the higher head.",
+      "body": "The opposing arrows beneath the lake show exchange with the aquifer. Downward seepage recharges groundwater. Upward flow discharges groundwater to surface water. Across a streambed these directions describe a losing stream and a gaining stream, respectively.",
+      "checkpoint": "Point to each vertical arrow and name which body of water receives the flow.",
       "refs": [
-        "Chapter 17, §§17.4–17.5",
-        "November 24 groundwater lesson"
+        "Groundwater · Chapter 17, slide 13",
+        "December 3 review, lines 337–341 and 367–369"
       ],
       "route": "17.5",
       "section": "17.5",
@@ -728,16 +728,16 @@ window.L.FINAL_FOCUS_READING = {
     },
     {
       "key": "p1",
-      "label": "Investigation 3 · Part 1",
+      "label": "Investigation 3 · Part 2",
       "title": "Trace generation in the source",
       "term": "Oil window",
       "meaning": "the range of burial temperatures at which suitable organic matter generates liquid petroleum",
       "body": "Organic matter preserved in fine-grained sediment can become kerogen. With sufficient heat and time it generates oil. The December 1 lecture used approximately 60–150 °C for the oil window. Greater thermal maturity increasingly favors gas.",
-      "checkpoint": "Identify the organic-rich source layer before following any migration arrows.",
+      "checkpoint": "Explain the buried source and its oil window. The dark patch marks the accumulation in the reservoir.",
       "refs": [
-        "Chapter 18, §§18.1–18.2",
-        "December 1 petroleum lesson",
-        "Chapter 18 Connect Q4–5"
+        "Petroleum migration · Chapter 18, slide 5",
+        "December 3 review, lines 359–367",
+        "December 1 lecture, oil window"
       ],
       "route": "18.1",
       "section": "18.2",
@@ -745,16 +745,16 @@ window.L.FINAL_FOCUS_READING = {
     },
     {
       "key": "p2",
-      "label": "Investigation 3 · Part 2",
+      "label": "Investigation 3 · Part 3",
       "title": "Find the reservoir and seal",
       "term": "Reservoir rock",
       "meaning": "rock that stores petroleum in pores and transmits it through connected pathways",
-      "body": "Oil and gas tend to move upward relative to water. A low-permeability seal can preserve an accumulation where the reservoir closes updip. In a simple trap, gas occupies the top, oil lies below it and water lies beneath the oil.",
-      "checkpoint": "Trace the route from the source through a permeable layer to the first effective closure.",
+      "body": "The speckled bed containing the dark petroleum patch is the reservoir. Porosity provides storage. Permeability lets oil move through connected pores or fractures. The pale layer directly above the patch is a low-permeability seal that impedes further upward migration.",
+      "checkpoint": "Put one finger on the bed that stores the oil and another on the layer that keeps it there.",
       "refs": [
-        "Chapter 18, §§18.1–18.2",
-        "December 1 petroleum lesson",
-        "Chapter 18 Connect Q4–5"
+        "Petroleum migration · Chapter 18, slide 5",
+        "December 3 review, lines 359–367",
+        "December 1 lecture, oil window"
       ],
       "route": "18.2",
       "section": "18.2",
@@ -762,16 +762,16 @@ window.L.FINAL_FOCUS_READING = {
     },
     {
       "key": "p3",
-      "label": "Investigation 3 · Part 3",
-      "title": "Read an anticline and a salt flank",
+      "label": "Investigation 3 · Part 1",
+      "title": "Trace oil into the anticline",
       "term": "Structural trap",
       "meaning": "a closed geometry that concentrates buoyant hydrocarbons beneath or against a seal",
-      "body": "On the class fold, D lies in permeable limestone at the crest under shale. In the salt-dome section, location 4 lies in sandstone against the impermeable salt flank. Follow the same reservoir bed updip to see where the pathway closes.",
-      "checkpoint": "Use the reservoir and its seal to explain why the accumulation sits at the crest or against the flank.",
+      "body": "The beds bend up into an anticline. Oil migrates updip along the permeable bed on both flanks and accumulates at the crest beneath the seal. The dark patch marked petroleum shows that accumulation.",
+      "checkpoint": "Trace each oil-migration arrow toward the dark patch. Identify the fold from the shape of the beds.",
       "refs": [
-        "Chapter 18, §§18.1–18.2",
-        "December 1 petroleum lesson",
-        "Chapter 18 Connect Q4–5"
+        "Petroleum migration · Chapter 18, slide 5",
+        "December 3 review, lines 359–367",
+        "December 1 lecture, oil window"
       ],
       "route": "18.2",
       "section": "18.2",
@@ -991,7 +991,7 @@ window.L.FINAL_FOCUS_READING = {
         "w2",
         "w3"
       ],
-      "figureKey": "groundwater"
+      "figureKey": "groundwater-review"
     },
     {
       "title": "El Niño and La Niña",
@@ -1009,11 +1009,11 @@ window.L.FINAL_FOCUS_READING = {
       "film": "18.2",
       "coverage": "Investigation 3 · slide topic 3",
       "keys": [
+        "p3",
         "p1",
-        "p2",
-        "p3"
+        "p2"
       ],
-      "figureKey": "petroleum"
+      "figureKey": "petroleum-review"
     },
     {
       "title": "Spheroidal weathering",

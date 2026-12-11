@@ -2,11 +2,12 @@
 window.L.FINAL_WALKTHROUGH_CASES = [
   {
     section: 17, key: 'groundwater', title: 'Groundwater', lines: '337–341, 367–369',
-    basis: 'Chapter 17, §17.5D · review reconstruction',
+    figureKey: 'groundwater-review',
+    basis: 'Groundwater · Chapter 17, slide 13 · December 3 review · reconstructed practice questions',
     questions: [
-      ['Locate the water table in an unconfined aquifer. How do the pores above and below it differ?', 'The water table is the top of the saturated zone. Below it the connected pore spaces are saturated. Above it, the unsaturated zone generally contains air and water.', ['Locates the top of the saturated zone.', 'Contrasts saturation below with air and water above.']],
-      ['Trace recharge from rainfall to the aquifer, then identify a place where groundwater discharges.', 'Some precipitation infiltrates and percolates to the saturated zone. Groundwater can discharge at a spring or to a stream where groundwater head is higher.', ['Traces infiltrating water to the saturated zone.', 'Identifies a discharge location and direction of flow.']],
-      ['Which cross section shows a gaining stream and which shows a losing stream? Use the arrows in each panel as evidence.', 'A gains groundwater because the arrows lead from the aquifer into the stream. In B they lead from the stream down into the aquifer, so the stream loses water.', ['Identifies A as gaining and explains the inward arrows.', 'Identifies B as losing and explains the outward or downward arrows.']]
+      ["What does the dashed line mark? Describe what fills the pore spaces immediately above and below it.", "The dashed line marks the water table. Above it, pores in the unsaturated zone generally contain air and water. Below it, the pores in the saturated zone are filled with water.", ["Identifies the water table.", "Distinguishes pore contents above and below the line."]],
+      ["Rain falls on the hillside. Trace one path that recharges groundwater and one path that carries water to the lake as surface runoff. Which way does the large underground arrow point?", "Some rain infiltrates the hillside and percolates down to the water table, recharging the saturated zone. Other rain runs over the land into the stream and lake. The large underground arrow points from the higher ground on the left toward the lowland on the right.", ["Distinguishes infiltration and recharge from surface runoff.", "Traces groundwater from the hillside toward the lowland."]],
+      ["At the lake, what do the downward and upward arrows mean for the aquifer? If the same exchanges occurred at a streambed, which would make the stream gaining and which would make it losing?", "The downward arrow shows surface water entering the ground and recharging the aquifer. The upward arrow shows groundwater discharging into surface water. A stream loses water when it seeps down through the bed and gains water when groundwater flows up into it.", ["Explains both directions of groundwater and surface-water exchange.", "Names gaining and losing from the stream's perspective."]]
     ]
   },
   {
@@ -21,14 +22,12 @@ window.L.FINAL_WALKTHROUGH_CASES = [
   },
   {
     section: 19, key: 'petroleum', title: 'Petroleum reservoirs and accumulation', lines: '359–367',
-    basis: 'December 3 review, lines 359–367 · Exploring Geology, Fig. 18.02.a1 · Chapter 18 Connect Q4–5 · reconstructed investigation',
-    textbookFigure: {kind:'img', src:'assets/figures/chapter18/18.02.a1.webp', width:1277, height:632,
-      alt:'Cross section of folded limestone, shale and sandstone with arrows on the flanks and numbered locations 2 and 3.',
-      cap:'Folded rock layers · Exploring Geology, Fig. 18.02.a1'},
+    figureKey: 'petroleum-review',
+    basis: 'Petroleum migration · Chapter 18, slide 5 · December 3 review · reconstructed practice questions',
     questions: [
-      ['What makes a rock a petroleum source rock? As it is buried, in what temperature range can its organic matter generate oil?', 'A source rock contains suitable organic matter, such as the material preserved in organic-rich shale. With sufficient burial, heating and time it can generate oil. Zhuang gave approximately 60–150 °C for the oil window on December 1.', ['Identifies organic matter in the source rock.', 'Gives the class oil window of about 60–150 °C and relates heating to oil generation.']],
-      ['Use textbook Fig. 18.02.a1. Name the fold and follow the arrows in the limestone. Where does oil accumulate, which layer seals it, and how do porosity and permeability explain the two rocks’ roles?', 'The fold is an anticline. Oil migrates up the limestone toward location 3 at the crest. Pores store oil and connected pores or fractures let it migrate. The overlying shale has low permeability and blocks further upward flow, even if it contains pores.', ['Names an anticline and traces migration up the limestone to the crest.', 'Identifies the limestone reservoir and the overlying shale seal.', 'Relates pore space to storage and connected flow paths to permeability.']],
-      ['On the lettered fold and the numbered salt dome, identify where petroleum can accumulate. Explain why it stays there.', 'D is near the crest of the limestone reservoir under the seal. Position 4 is in the reservoir against the salt flank. Buoyant hydrocarbons accumulate below a seal where the geometry closes the trap.', ['Locates the accumulation at D in the fold.', 'Locates it at 4 on the salt flank.', 'Explains closure beneath or against a seal.']]
+      ["What geologic structure do the curved layers form beneath the petroleum accumulation? Follow the oil-migration arrows on both sides. Where does the oil collect?", "The upward arch is an anticline. Buoyant oil migrates up the permeable bed from the flanks toward the crest. It accumulates in the upper part of the reservoir beneath the seal.", ["Identifies the anticline.", "Traces updip migration into the reservoir beneath the seal at the crest."]],
+      ["What makes a rock a petroleum source rock? As it is buried and heated, within what approximate temperature range can its organic matter generate oil?", "A source rock contains preserved organic matter, as in organic-rich shale. With sufficient burial, heat and time, that material can generate oil. Zhuang gave approximately 60–150 °C for the oil window.", ["Identifies suitable organic matter and the role of heating over time.", "Gives the class oil window of about 60–150 °C."]],
+      ["In the figure, mark the reservoir and its seal. How do porosity and permeability allow petroleum to move into the reservoir, accumulate there and stay trapped?", "The reservoir is the porous bed containing the dark petroleum accumulation. Connected openings allow oil to migrate through the bed, and pore space stores it. The layer immediately above the accumulation is the seal. Its low permeability blocks further upward migration.", ["Locates the reservoir and overlying seal.", "Relates storage to porosity and flow to permeability.", "Explains how the seal preserves the accumulation."]]
     ]
   },
   {

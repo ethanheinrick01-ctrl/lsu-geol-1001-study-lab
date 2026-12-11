@@ -63,9 +63,9 @@
     for (const [i,c] of L.FINAL_WALKTHROUGH_CASES.entries()) {
       const unit = units[c.section-1];
       const ids = c.questions.map(([q,model,rubric],j) => {
-        const id = 'final-walkthrough-inv-v1-'+(i+1)+'-'+(j+1);
+        const id = 'final-walkthrough-inv-'+(c.figureKey ? 'v2' : 'v1')+'-'+(i+1)+'-'+(j+1);
         items[id] = {id,t:'teach',q,model,rubric,c:unit.points[Math.min(j,unit.points.length-1)].concept,examId:'final',focusSection:unit.n,
-          worksheetKey:c.key,worksheetPart:j,masteryRoot:id,s:['Dec3:'+c.lines],tier:2};
+          worksheetKey:c.figureKey || c.key,worksheetPart:j,masteryRoot:id,s:['Dec3:'+c.lines],tier:2};
         return id;
       });
       groups.push(makeGroup(41+i,'inv',c.title,c.basis,ids,5));

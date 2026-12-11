@@ -65,7 +65,8 @@
   function picture(key) {
     const page = pages[key];
     if (!page) {
-      const figure = cases.find(c => c.key === key)?.textbookFigure;
+      // Saved attempts keep the figure set that accompanied their original prompt.
+      const figure = key === 'petroleum' && {kind:'img', src:'assets/figures/chapter18/18.02.a1.webp', alt:'Earlier practice figure with numbered fold locations', cap:'Earlier practice · Exploring Geology, Fig. 18.02.a1'};
       return (figure ? L.itemUI.mediaHTML(figure) : '') + L.finalClassFigures.html(key);
     }
     if (!imageURLs.has(key)) {
@@ -79,9 +80,9 @@
   function lesson(section) {
     const c = cases.find(item => item.section === section);
     if (!c) return '';
-    const prompts = pages[c.key]?.prompts || c.questions.map(q => q[0]);
+    const prompts = pages[c.figureKey || c.key]?.prompts || c.questions.map(q => q[0]);
     return '<section class="card"><h2>ILEA Focus · '+esc(c.title)+'</h2><p>'+esc(c.basis)+'</p>'+
-      '<div data-worksheet-picture="'+c.key+'">'+picture(c.key)+'</div>'+
+      '<div data-worksheet-picture="'+c.key+'">'+picture(c.figureKey || c.key)+'</div>'+
       "<p><button class='btn pri' data-walkthrough-worksheet='"+section+"'>Practice this worksheet</button></p><ol>"+prompts.map((q,i) => '<li><p>'+esc(q)+'</p><details><summary>Check your explanation</summary><p>'+esc(c.questions[i][1])+'</p></details></li>').join('')+'</ol>'+
       '<a href="#final/ilea">All four investigations</a></section>';
   }
